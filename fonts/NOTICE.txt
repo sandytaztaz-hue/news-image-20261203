@@ -1,0 +1,14 @@
+Bundled fonts used by main.py (rendered with PIL TrueType hinting).
+
+- DejaVuSerif-Bold.ttf, DejaVuSerif.ttf, DejaVuSans-Bold.ttf, DejaVuSans.ttf
+  DejaVu fonts, licence: Bitstream Vera Fonts Copyright with the DejaVu
+  extensions (permissive, freely redistributable).
+  Source on the build machine: /usr/share/fonts/truetype/dejavu/
+
+- LiberationSerif-Italic.ttf
+  Liberation Serif, licence: SIL Open Font License 1.1 (freely redistributable).
+  Source on the build machine: /usr/share/fonts/truetype/liberation/
+
+These files are bundled so the program renders identically on machines
+with no system fonts installed. They are binary font assets, copied
+unchanged from the system font directories listed above.

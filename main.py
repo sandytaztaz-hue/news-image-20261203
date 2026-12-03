@@ -35,32 +35,43 @@ TAGC = {
 }
 
 # ---- fonts (real TrueType, PIL hinting) ----------------------------------
-DJ = "/usr/share/fonts/truetype/dejavu/"
-LB = "/usr/share/fonts/truetype/liberation/"
+# The .ttf files live in fonts/ next to this file, so the render works on any
+# machine even when no system fonts are installed. System font directories
+# are only a fallback. A missing font can never crash the program: the last
+# resort is Pillow's built-in default font.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_FONT_DIRS = (
+    os.path.join(_HERE, "fonts"),
+    "/usr/share/fonts/truetype/dejavu/",
+    "/usr/share/fonts/truetype/liberation/",
+)
 
-def _load(paths, size):
-    for p in paths:
-        try:
-            return ImageFont.truetype(p, size)
-        except Exception:
-            continue
-    return ImageFont.truetype(DJ + "DejaVuSans.ttf", size)
+def _load(names, size):
+    for directory in _FONT_DIRS:
+        for name in names:
+            try:
+                return ImageFont.truetype(os.path.join(directory, name), size)
+            except Exception:
+                continue
+    try:
+        return ImageFont.load_default(size)
+    except TypeError:
+        return ImageFont.load_default()
 
 def serif_b(size):
-    return _load([DJ + "DejaVuSerif-Bold.ttf"], size)
+    return _load(["DejaVuSerif-Bold.ttf"], size)
 
 def serif(size):
-    return _load([DJ + "DejaVuSerif.ttf"], size)
+    return _load(["DejaVuSerif.ttf"], size)
 
 def sans_b(size):
-    return _load([DJ + "DejaVuSans-Bold.ttf"], size)
+    return _load(["DejaVuSans-Bold.ttf"], size)
 
 def sans(size):
-    return _load([DJ + "DejaVuSans.ttf"], size)
+    return _load(["DejaVuSans.ttf"], size)
 
 def serif_it(size):
-    return _load([LB + "LiberationSerif-Italic.ttf",
-                  DJ + "DejaVuSerif.ttf"], size)
+    return _load(["LiberationSerif-Italic.ttf", "DejaVuSerif.ttf"], size)
 
 # ---- text helpers --------------------------------------------------------
 def tw(text, font):
