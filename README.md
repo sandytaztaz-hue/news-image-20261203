@@ -9,7 +9,7 @@ A program that draws Thursday 3 December 2026's world news as one broadsheet fro
 ## Run it
 
 ```sh
-python3 main.py
+node main.ts
 ```
 
 ---
